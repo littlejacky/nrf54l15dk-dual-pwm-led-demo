@@ -1,0 +1,28 @@
+/*
+ * Device Tree Overlay for Dual PWM LED Control
+ * This overlay configures PWM20 with additional channel for second LED
+ */
+
+&pwm20 {
+    status = "okay";
+    pinctrl-0 = <&pwm20_default_dual>;
+    pinctrl-1 = <&pwm20_sleep_dual>;
+    pinctrl-names = "default", "sleep";
+};
+
+&pinctrl {
+    pwm20_default_dual: pwm20_default_dual {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 1, 10)>,  /* P1.10 for LED1 (existing) */
+                    <NRF_PSEL(PWM_OUT1, 1, 11)>;  /* P1.11 for LED2 (new) */
+        };
+    };
+    
+    pwm20_sleep_dual: pwm20_sleep_dual {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 1, 10)>,
+                    <NRF_PSEL(PWM_OUT1, 1, 11)>;
+            low-power-enable;
+        };
+    };
+};
